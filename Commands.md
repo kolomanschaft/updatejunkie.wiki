@@ -3,9 +3,9 @@ The whole configuration of UpdateJunkie is based on commands. Commands can be se
 * Via a web API (JSON)
 * Via a JSON command script
 
-In general you can launch UpdateJunkie without a command script. After launch UpdateJunkie can be configured using the web-based JSON API. If nothing else was configured (by a command script using the `web_settings` command), UpdateJunkie's web server listens on `http://localhost:8118`. However, it is recommended to use a command script to properly bootstrap UpdateJunkie. The root element in command scripts can either be a dictionary containing a single command, or a list of commands (see `config/updatejunkie.json.example`).
+In general you can launch UpdateJunkie without a command script. After launch UpdateJunkie can be configured using the web-based JSON API. If nothing else was configured (by a command script using the `set_config` command), UpdateJunkie's web server listens on `http://localhost:8118/`. However, it is recommended to use a command script to properly bootstrap UpdateJunkie. The root element in command scripts can either be a dictionary containing a single command, or a list of commands (see `config/updatejunkie.json.example`).
 
-The web API uses the same command infrastructure as command scripts. Therefore all commands are available both ways. The only exception is the `web_settings` command which configures the web server. Since this command restarts the web service during the execution it is not available via the web API itself.
+The web API uses the same command infrastructure as command scripts. Therefore all commands are available both ways.
 
 # `list_commands` command
 
@@ -166,7 +166,7 @@ __mime_type__: The email MIME-type.<br />
 __subject__: The email subject.<br />
 __body__: The email body.<br />
 
-Note: The email notification needs a properly configured SMTP server (command `smtp_settings`). Otherwise the command will fail. 
+Note: The email notification needs a properly configured SMTP server (command `set_config`). Otherwise the command will fail. 
 
 ### Command script
 ```JSON
@@ -245,33 +245,60 @@ JSON payload:
 ```
 __NOTE__: Compared to the `create_observer` API command the response contains the additional __name__ key. This key is ignored if you use the same dictionary to create an observer via the web API.
 
-# `smtp_settings` command
+# `set_config` command
 
-Set the SMTP configuration used to send emails.
+Change settings in the server configuration. The configuration is a hierarchical structure of dictionaries:
+
+```JSON
+{
+    "smtp":
+    {
+        "host": "smtp.example.com",
+        "port": 587,
+        "user": "koloman",
+        "pwd": "secret123"
+    },
+    "web":
+    {
+        "host": "localhost",
+        "port": 8118,
+    }
+}
+```
+
+The configuration can be updated by providing a subset of this configuration containing the new values. Therefore a single command can be used to update a single value or the entire configuration. In the following example we want to update username and password for the SMTP server.
 
 ### Command script
 ```JSON
 {
-	"command": "smtp_config",
-	"host": "smtp.example.com",
-	"port": 587,
-	"user": "felix_the_cat",
-	"pass": "fracking_password"
+    "command": "set_config",
+    "config":
+    {
+        "smtp":
+        {
+            "user": "NewUser",
+            "pwd": "NewPwd123"
+        }
+    }
 }
 ```
 
 ### Web API
-__URL__: `<base_url>/api/settings/smtp`<br />
+__URL__: `<base_url>/api/config/<config_path>`<br />
 __method__: `PUT`<br />
 JSON payload:
 ```JSON
 {
-	"host": "smtp.example.com",
-	"port": 587,
-	"user": "felix_the_cat",
-	"pwd": "fracking_password"
+    "configXY":
+    {
+        "KeyX": "ValueY"
+    }
 }
 ```
+
+Particular elements within the configuration can be selected using a path in the URL instead of selecting it by reconstructing the configuration with dictionaries.
+
+TODO: Examples!!
 
 #### Response
 HTTP state: 200 (OK)<br />
