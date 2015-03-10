@@ -286,23 +286,38 @@ The configuration can be updated by providing a subset of this configuration con
 ### Web API
 __URL__: `<base_url>/api/config/<config_path>`<br />
 __method__: `PUT`<br />
-JSON payload:
+__payload__: A JSON construct containing the part of the configuration you want to update.
+
+Particular elements within the configuration can be selected using the `<config_path>` in the URL, or by selecting it using a reconstruction of the configuration with dictionaries, like you would do it in a command script.
+
+The following two examples for setting the SMTP host are equivalent:
+
+#### Example 1
+__URL__: `<base_url>/api/config/smtp/host`<br />
+__payload__:
+```JSON
+"smtp.example.com"
+```
+
+#### Example 2
+__URL__: `<base_url>/api/config`<br />
+__payload__:
 ```JSON
 {
-    "configXY":
+    "smtp":
     {
-        "KeyX": "ValueY"
+        "host": "smtp.example.com"
     }
 }
 ```
 
-Particular elements within the configuration can be selected using a path in the URL instead of selecting it by reconstructing the configuration with dictionaries.
-
-TODO: Examples!!
-
 #### Response
 HTTP state: 200 (OK)<br />
 No payload
+
+# `set_config` command
+
+TODO: Documentation!!
 
 # `observer_state` command
 
