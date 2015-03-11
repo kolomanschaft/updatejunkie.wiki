@@ -247,8 +247,9 @@ __NOTE__: Compared to the `create_observer` API command the response contains th
 
 # `set_config` command
 
-Change settings in the server configuration. The configuration is a hierarchical structure of dictionaries:
+Change settings in the server configuration.
 
+<a name="config">The configuration is a hierarchical structure of dictionaries.</a>
 ```JSON
 {
     "smtp":
@@ -315,9 +316,28 @@ __payload__:
 HTTP state: 200 (OK)<br />
 No payload
 
-# `set_config` command
+# `get_config` command
 
-TODO: Documentation!!
+Returns a subset of the server configuration. The request must contain a dot-separated config path. The return value is the sub-tree at that location with the last path-element as root key. The only special case is an empty path which yields the whole configuration.
+
+Find a listing of the whole server configuration [here](#config).
+
+### Command script
+```JSON
+{
+	"command": "get_config",
+	"path": "some.config.path"
+}
+```
+
+### Web API
+__URL__: `<base_url>/api/config/<config_path>`<br />
+__method__: `GET`<br />
+
+Similar to the `set_config` command the config path is specified in the URL.
+
+#### Response
+HTTP state: 200 (OK)<br />
 
 # `observer_state` command
 
