@@ -256,6 +256,7 @@ Change settings in the server configuration.
     {
         "host": "smtp.example.com",
         "port": 587,
+        "auth": true,
         "user": "koloman",
         "pwd": "secret123"
     },
