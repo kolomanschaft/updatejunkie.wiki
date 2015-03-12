@@ -318,11 +318,14 @@ No payload
 
 # `get_config` command
 
-Returns a subset of the server configuration. The request must contain a dot-separated config path. The return value is the sub-tree at that location with the last path-element as root key. The only special case is an empty path which yields the whole configuration.
+Returns a subset of the server configuration. The request must contain a config path. The return value is the sub-tree at that location. The last path-element is always included as single root key in the outer-most dictionary. That means that this command _always_ returns a dictionary. This is important because some JSON parsers do not recognize sole numbers or strings as valid JSON. The only special case is an empty path which yields the whole configuration including all root keys.
 
 Find a listing of the whole server configuration [here](#config).
 
 ### Command script
+
+In the command script case the path is a dot-separated string in the request dictionary.
+
 ```JSON
 {
 	"command": "get_config",
@@ -338,6 +341,7 @@ Similar to the `set_config` command the config path is specified in the URL.
 
 #### Response
 HTTP state: 200 (OK)<br />
+JSON payload: A dictionary containing the part of the configuration you requested.
 
 # `observer_state` command
 
